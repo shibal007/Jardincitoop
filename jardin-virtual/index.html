@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jardín del Amor - Crece con tus mensajes</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<div class="wrapper">
+    <div class="container">
+        <h1>💖Jardincito💖</h1>
+        <p class="sub">Escribe un mensaje para que la planta crezca</p>
+
+        <div class="garden">
+            <div class="rainbow-bg" id="rainbowBg"></div>
+            <div class="pot">
+                <!-- Contenedor de la planta: crece hacia arriba -->
+                <div class="plant-container" id="plantContainer">
+                    <div class="flowers-area" id="flowersArea"></div>
+                    <div class="leaves-area" id="leavesArea"></div>
+                    <div class="stem" id="stem"></div>
+                </div>
+                <div class="pot-body">
+                    <div class="pot-rim"></div>
+                    <div class="pot-base"></div>
+                </div>
+                <div class="pot-shadow"></div>
+            </div>
+            <div id="butterfly1" class="butterfly hidden">🦋</div>
+            <div id="butterfly2" class="butterfly hidden">🦋</div>
+        </div>
+
+        <div class="message-area">
+            <textarea id="mensajeInput" rows="2" placeholder="Escribe lo que quierass...."></textarea>
+            <div class="button-group">
+                <button id="enviarBtn">💧 Regar con un mensaje</button>
+                <button id="resetBtn" class="reset-btn">🔄 Reiniciar jardín</button>
+            </div>
+        </div>
+
+        <div class="message-list">
+            <h3>📜 Los mensajes</h3>
+            <div id="listaMensajes"></div>
+        </div>
+
+        <audio id="musicaFondo" loop>
+            <source src="assets/david-kushner-mr-forgettable-espanol-128-ytshorts.savetube.me.mp3" type="audio/mpeg">
+        </audio>
+        <button id="controlMusicaBtn" class="music-btn">🔊 Pausar música</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
