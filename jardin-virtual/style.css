@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #b8e1fc 0%, #d4f1f9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Quicksand', system-ui, sans-serif;
+    padding: 20px;
+}
+
+.wrapper {
+    max-width: 700px;
+    width: 100%;
+}
+
+.container {
+    background-color: rgba(255, 248, 225, 0.96);
+    border-radius: 60px 60px 40px 40px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    padding: 25px 25px 35px;
+    backdrop-filter: blur(2px);
+}
+
+h1 {
+    color: #4a6f3c;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 5px;
+}
+h1::before { content: "🌻"; margin-right: 8px; }
+h1::after { content: "🌸"; margin-left: 8px; }
+
+.sub {
+    text-align: center;
+    color: #7c5e3a;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* Jardín */
+.garden {
+    background-color: #efe0c9;
+    border-radius: 50px;
+    padding: 25px 15px 20px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 0 3px #e2cfaa, 0 10px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+}
+
+/* Arcoíris de fondo */
+.rainbow-bg {
+    position: absolute;
+    top: -40px;
+    left: -20px;
+    right: -20px;
+    height: 180px;
+    background: radial-gradient(ellipse at 50% 100%,
+        rgba(255, 80, 80, 0.35) 0%,
+        rgba(255, 180, 60, 0.35) 20%,
+        rgba(255, 255, 80, 0.35) 40%,
+        rgba(80, 200, 80, 0.35) 60%,
+        rgba(80, 150, 255, 0.35) 80%,
+        rgba(160, 80, 220, 0.35) 100%);
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 0;
+}
+.rainbow-bg.show {
+    opacity: 0.7;
+}
+
+/* Maceta */
+.pot {
+    position: relative;
+    width: 240px;
+    margin: 0 auto;
+    z-index: 2;
+}
+.pot-body {
+    position: relative;
+}
+.pot-rim {
+    width: 210px;
+    height: 22px;
+    background: #b87c4a;
+    border-radius: 40px 40px 20px 20px;
+    margin: 0 auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    position: relative;
+    top: 5px;
+    z-index: 3;
+}
+.pot-base {
+    width: 180px;
+    height: 85px;
+    background: #a56f3f;
+    border-radius: 0 0 45px 45px;
+    margin: 0 auto;
+    box-shadow: inset 0 5px 0 #8b5a2e, 0 8px 12px rgba(0,0,0,0.2);
+    position: relative;
+    top: -5px;
+}
+.pot-shadow {
+    position: absolute;
+    bottom: -20px;
+    left: 15%;
+    width: 70%;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    filter: blur(6px);
+    z-index: 1;
+}
+
+/* Planta: crecimiento hacia arriba */
+.plant-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 5;
+    margin-bottom: 5px;
+    min-height: 200px;
+}
+.stem {
+    width: 12px;
+    background: #4c7a2e;
+    border-radius: 6px;
+    transition: height 0.35s ease-out;
+    height: 0px;
+    box-shadow: 1px 2px 5px rgba(0,0,0,0.1);
+    margin: 0 auto;
+}
+.leaves-area, .flowers-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 5px 0;
+}
+/* Hojas realistas, sin rotación extraña */
+.leaf {
+    width: 32px;
+    height: 32px;
+    background: #5d8c3a;
+    border-radius: 70% 15% 70% 30%;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
+    position: relative;
+}
+/* Detalle de vena en la hoja */
+.leaf::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 20px;
+    background: #3b5e1f;
+    border-radius: 2px;
+    top: 6px;
+    left: 14px;
+    opacity: 0.5;
+}
+
+/* Flores CSS (bien orientadas) */
+.css-flower {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    animation: floatFlower 2.5s infinite ease;
+}
+.petal {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #ffb7c5;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.petal:nth-child(1) { top: 0; left: 12px; }
+.petal:nth-child(2) { top: 12px; left: 24px; }
+.petal:nth-child(3) { top: 24px; left: 12px; }
+.petal:nth-child(4) { top: 12px; left: 0; }
+.flower-center {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 14px;
+    height: 14px;
+    background: #ffaa33;
+    border-radius: 50%;
+    box-shadow: inset 0 0 2px #aa6f20;
+}
+.css-flower.pink .petal { background: #ffa5c0; }
+.css-flower.yellow .petal { background: #ffe08c; }
+.css-flower.purple .petal { background: #d4b0ff; }
+
+@keyframes floatFlower {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Mariposas */
+.butterfly {
+    position: absolute;
+    font-size: 34px;
+    filter: drop-shadow(2px 3px 5px rgba(0,0,0,0.2));
+    z-index: 10;
+    animation: flyButterfly 7s infinite alternate;
+}
+#butterfly1 {
+    top: 15px;
+    left: 10px;
+    animation-duration: 9s;
+}
+#butterfly2 {
+    bottom: 40px;
+    right: 15px;
+    animation-duration: 8s;
+    animation-delay: 1s;
+}
+.hidden {
+    display: none;
+}
+@keyframes flyButterfly {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    30% { transform: translate(25px, -20px) rotate(12deg); }
+    60% { transform: translate(5px, -35px) rotate(-8deg); }
+    100% { transform: translate(-15px, -10px) rotate(5deg); }
+}
+
+/* Estaciones */
+.spring .garden { background-color: #eaf7e1; box-shadow: inset 0 0 0 3px #c8e6c9; }
+.summer .garden { background-color: #fff7e8; box-shadow: inset 0 0 0 3px #ffe0b2; }
+.autumn .garden { background-color: #fef0e6; box-shadow: inset 0 0 0 3px #ffccbc; }
+.winter .garden { background-color: #eef2fa; box-shadow: inset 0 0 0 3px #bbdefb; }
+
+/* Botones y área de mensajes */
+.message-area {
+    background: #fff5e6;
+    border-radius: 40px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+textarea {
+    width: 100%;
+    border: 2px solid #e7cba5;
+    border-radius: 35px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    background: white;
+}
+textarea:focus {
+    outline: none;
+    border-color: #7caf5a;
+    box-shadow: 0 0 0 3px rgba(124, 175, 90, 0.2);
+}
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+button {
+    background: #ffaa66;
+    border: none;
+    color: #4a2e1e;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.1s linear;
+    box-shadow: 0 3px 0 #b4622a;
+    flex: 1;
+    min-width: 160px;
+}
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b4622a;
+}
+.reset-btn {
+    background: #d97a3c;
+    box-shadow: 0 3px 0 #8b4a1e;
+}
+.music-btn {
+    background: #7caf5a;
+    box-shadow: 0 3px 0 #4a6f3c;
+    margin-top: 15px;
+    width: auto;
+    display: inline-block;
+    padding: 8px 20px;
+}
+.message-list {
+    background: #fdf3e0;
+    border-radius: 35px;
+    padding: 12px 18px;
+    max-height: 190px;
+    overflow-y: auto;
+    text-align: left;
+}
+.message-list h3 {
+    font-size: 1.1rem;
+    color: #6b4c2c;
+    border-left: 5px solid #ffb347;
+    padding-left: 12px;
+    margin-bottom: 10px;
+}
+.single-msg {
+    background: white;
+    margin: 7px 0;
+    padding: 8px 14px;
+    border-radius: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-left: 4px solid #ffb882;
+    word-break: break-word;
+}
